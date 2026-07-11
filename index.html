@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>El Universo de elizabeth ❤️</title>
+
+    <!-- Tipografías -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Lora:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<div id="universo">
+
+    <!-- Nebulosa -->
+
+    <div id="nebulosa"></div>
+
+    <!-- Canvas -->
+
+    <canvas id="estrellas"></canvas>
+
+    <!-- Luna -->
+
+
+    <!-- Estrella principal -->
+
+    <div id="estrellaNacimiento"></div>
+
+    <!-- Mensaje inicial -->
+
+    <section id="mensajeInicio">
+
+        <h1>
+
+            El universo es infinito...
+
+            <span>
+
+                pero alguien es el centro hoy....
+
+            </span>
+
+        </h1>
+
+        <p>
+
+            Y ahora q pienso
+            el centro eres tu
+            tú.
+
+        </p>
+
+    </section>
+
+    <!--═══════════════════════════════════════
+                    SOBRE
+    ═══════════════════════════════════════-->
+
+    <div id="sobre">
+
+        <div class="sombraSobre"></div>
+
+        <div class="parteTrasera"></div>
+
+        <div class="tapaSuperior"></div>
+
+        <div class="parteFrontal"></div>
+
+        <div class="sello">
+
+            ❤️
+
+        </div>
+
+    </div>
+
+
+
+    <!--═══════════════════════════════════════
+                PRESENTACIÓN
+    ═══════════════════════════════════════-->
+
+    <section id="presentacion">
+
+        <div class="contenidoPresentacion">
+
+            <div class="iconoPresentacion">
+
+                💌
+
+            </div>
+
+            <h2>
+
+                Antes de abrir esta carta...
+
+            </h2>
+
+            <p>
+
+                Quiero pedirte un favor.
+
+                <br><br>
+
+                La carta no la pienses mucho.
+
+                <br><br>
+
+                Léela con el corazón.
+
+                <br><br>
+
+                Porque cada palabra que leerás nació
+                de una ignoracia
+                que no podría mentirte.
+
+            </p>
+
+            <div class="corazonPresentacion">
+
+                ❤️
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!--═══════════════════════════════════════
+                    CARTA
+    ═══════════════════════════════════════-->
+
+    <section id="carta">
+
+        <div class="encabezadoCarta">
+
+            <div class="iconoCarta">
+
+                💌
+
+            </div>
+
+            <h1>
+
+                Para Elizabeth ❤️
+
+            </h1>
+
+            <p class="dedicatoria">
+
+                Para la niña que,
+
+                sin darse cuenta,
+
+                <br><br>
+
+                le hizo q le deviera
+
+                un regalo
+
+                de mi corazón.
+
+            </p>
+
+            <hr>
+
+        </div>
+
+        <div id="texto"></div>
+
+        <button id="continuar">
+
+            ❤️ Todavía falta lo más importante...
+
+        </button>
+
+    </section>
+
+    <!--═══════════════════════════════════════
+                PROPUESTA FINAL
+    ═══════════════════════════════════════-->
+
+    <section id="propuesta">
+
+        <!-- Canvas donde luego
+             formaremos el corazón
+             con las estrellas -->
+
+        <canvas id="corazonCanvas"></canvas>
+
+        <div class="contenidoPropuesta">
+
+            <h2>
+
+
+                elizabeth ❤️
+            </h2>
+
+            <h1>
+                Pasa un feliz cumpleaños
+            </h1>
+
+            <p>
+
+                Espero tu deseo de este dia
+                se haga realidad...
+
+                <br><br>
+
+                y q este regalo te haya dado un feliz momento
+
+                <br><br>
+
+                No te conosco nada pero
+                podria estar en tu proximo cumpleñaos?
+
+            </p>
+
+            <div class="botones">
+
+                <button
+                    id="btnSi">
+
+                    Sí ❤️
+
+                </button>
+
+                <button
+                    id="btnAbrazo">
+
+                    Anda a dormir mejor xd
+
+                </button>
+
+            </div>
+
+            <p id="respuesta"></p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!--=======================================
+            JAVASCRIPT
+========================================-->
+
+
+
+</body>
+
+</html>
+
+<style>
+    /*═══════════════════════════════════════════════
+                GOOGLE FONTS
+═══════════════════════════════════════════════*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Lora:wght@400;500;600&display=swap');
+
+
+/*═══════════════════════════════════════════════
+                    RESET
+═══════════════════════════════════════════════*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    overflow:hidden;
+
+    background:#000;
+
+    color:white;
+
+    font-family:"Lora",serif;
+
+}
+
+
+/*═══════════════════════════════════════════════
+                    UNIVERSO
+═══════════════════════════════════════════════*/
+
+#universo{
+
+    position:relative;
+
+    width:100vw;
+    height:100vh;
+
+    overflow:hidden;
+
+    background:
+    radial-gradient(
+        circle at center,
+        #17032e 0%,
+        #090012 45%,
+        #000000 100%
+    );
+
+}
+
+
+/*═══════════════════════════════════════════════
+                    CANVAS
+═══════════════════════════════════════════════*/
+
+#estrellas{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    z-index:1;
+
+}
+
+
+/*═══════════════════════════════════════════════
+                    NEBULOSA
+═══════════════════════════════════════════════*/
+
+#nebulosa{
+
+    position:absolute;
+
+    inset:-20%;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(255,120,220,.08),
+
+        transparent 70%
+
+    );
+
+    filter:blur(150px);
+
+    animation:nebulosa 40s linear infinite;
+
+    z-index:0;
+
+}
+
+
+/*═══════════════════════════════════════════════
+                    LUNA
+═══════════════════════════════════════════════*/
+
+
+
+/*═══════════════════════════════════════════════
+                ESTRELLA CENTRAL
+═══════════════════════════════════════════════*/
+
+#estrellaNacimiento{
+
+    position:absolute;
+
+    left:50%;
+
+    top:62%;
+
+    transform:translate(-50%,-50%);
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#ff7ec7;
+
+    box-shadow:
+
+        0 0 18px #ff7ec7,
+
+        0 0 35px #ff7ec7,
+
+        0 0 80px rgba(255,126,199,.35);
+
+    z-index:5;
+
+}
+
+
+/*═══════════════════════════════════════════════
+                MENSAJE INICIAL
+═══════════════════════════════════════════════*/
+
+#mensajeInicio{
+
+    position:absolute;
+
+    top:12%;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:min(900px,90%);
+
+    text-align:center;
+
+    opacity:0;
+
+    z-index:10;
+
+}
+
+#mensajeInicio h1{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:58px;
+
+    font-weight:400;
+
+    line-height:1.2;
+
+    letter-spacing:2px;
+
+    color:white;
+
+}
+
+#mensajeInicio span{
+
+    display:block;
+
+    margin-top:10px;
+
+    color:#ffb6df;
+
+}
+
+#mensajeInicio p{
+
+    margin-top:28px;
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    color:#ece6f5;
+
+}
+/*═══════════════════════════════════════════════
+                    SOBRE
+═══════════════════════════════════════════════*/
+
+#sobre{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:70px;
+
+    transform:translateX(-50%) scale(.85);
+
+    width:260px;
+
+    height:180px;
+
+    cursor:pointer;
+
+    opacity:0;
+
+    z-index:20;
+
+    transition:
+
+        transform .8s ease,
+
+        opacity .8s ease;
+
+}
+
+#sobre.visible{
+
+    opacity:1;
+
+    transform:translateX(-50%) scale(1);
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                SOMBRA
+═══════════════════════════════════════════════*/
+
+.sombraSobre{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-18px;
+
+    transform:translateX(-50%);
+
+    width:180px;
+
+    height:28px;
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.45);
+
+    filter:blur(14px);
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                PARTE TRASERA
+═══════════════════════════════════════════════*/
+
+.parteTrasera{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:12px;
+
+    background:
+
+        linear-gradient(
+
+            145deg,
+
+            #fff9fc,
+
+            #ffd9e8
+
+        );
+
+    box-shadow:
+
+        inset 0 2px 2px rgba(255,255,255,.8),
+
+        0 15px 35px rgba(0,0,0,.35);
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                PARTE FRONTAL
+═══════════════════════════════════════════════*/
+
+.parteFrontal{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            to bottom,
+
+            #ffc4da,
+
+            #f8a5c5
+
+        );
+
+    clip-path:polygon(
+        0 100%,
+        50% 42%,
+        100% 100%
+    );
+
+    z-index:5;
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                    TAPA
+═══════════════════════════════════════════════*/
+
+.tapaSuperior{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            to bottom,
+
+            #ffe9f2,
+
+            #ffc8dd
+
+        );
+
+    clip-path:polygon(
+        0 0,
+        100% 0,
+        50% 58%
+    );
+
+    transform-origin:top;
+
+    transition:1s ease;
+
+    z-index:8;
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                    SELLO
+═══════════════════════════════════════════════*/
+
+.sello{
+
+    position:absolute;
+
+    left:50%;
+
+    top:58px;
+
+    transform:translateX(-50%);
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            #ff5d97,
+
+            #b80048
+
+        );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:24px;
+
+    box-shadow:
+
+        0 0 18px rgba(255,0,120,.45);
+
+    z-index:15;
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                REFLEJO
+═══════════════════════════════════════════════*/
+
+.parteTrasera::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:14px;
+
+    left:20px;
+
+    width:45%;
+
+    height:6px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.45);
+
+    filter:blur(3px);
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                    HOVER
+═══════════════════════════════════════════════*/
+
+#sobre:hover{
+
+    transform:
+
+        translateX(-50%)
+
+        translateY(-8px)
+
+        scale(1.03);
+
+}
+
+#sobre:hover .sello{
+
+    animation:latido .9s infinite;
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                SOBRE ABIERTO
+═══════════════════════════════════════════════*/
+
+#sobre.abierto .tapaSuperior{
+
+    transform:rotateX(180deg);
+
+}
+
+#sobre.abierto .sello{
+
+    opacity:0;
+
+    transition:.4s;
+
+}
+/*═══════════════════════════════════════════════
+                PRESENTACIÓN
+═══════════════════════════════════════════════*/
+
+#presentacion{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.65);
+
+    backdrop-filter:blur(10px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.8s;
+
+    z-index:50;
+
+}
+
+#presentacion.visible{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.contenidoPresentacion{
+
+    width:min(650px,90%);
+
+    padding:50px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    text-align:center;
+
+    box-shadow:
+
+        0 20px 60px rgba(0,0,0,.35);
+
+}
+
+.iconoPresentacion{
+
+    font-size:70px;
+
+    margin-bottom:20px;
+
+}
+
+.contenidoPresentacion h2{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:42px;
+
+    margin-bottom:25px;
+
+    color:#ffffff;
+
+}
+
+.contenidoPresentacion p{
+
+    font-size:21px;
+
+    line-height:2;
+
+    color:#ece6f5;
+
+}
+
+.corazonPresentacion{
+
+    margin-top:35px;
+
+    font-size:45px;
+
+    animation:latido 1.8s infinite;
+
+}
+
+
+/*═══════════════════════════════════════════════
+                    CARTA
+═══════════════════════════════════════════════*/
+
+#carta{
+
+    position:fixed;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%) scale(.9);
+
+    width:min(900px,92vw);
+
+    min-height:450px;
+
+    max-height:88vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    padding:50px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fffefb,
+            #f8f3ea
+        );
+
+    border-radius:20px;
+
+    border:1px solid rgba(170,150,120,.3);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.45);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.8s;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    z-index:60;
+}
+
+#carta.visible{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:
+
+        translate(-50%,-50%)
+
+        scale(1);
+
+}
+
+
+/*═══════════════════════════════════════════════
+                ENCABEZADO
+═══════════════════════════════════════════════*/
+
+.encabezadoCarta{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.iconoCarta{
+
+    font-size:60px;
+
+    margin-bottom:18px;
+
+}
+
+.encabezadoCarta h1{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:52px;
+
+    color:#ba4f7b;
+
+}
+
+.dedicatoria{
+
+    margin-top:20px;
+
+    color:#76675f;
+
+    font-style:italic;
+
+    font-size:20px;
+
+    line-height:1.8;
+
+}
+
+.encabezadoCarta hr{
+
+    width:70%;
+
+    margin:35px auto;
+
+    border:none;
+
+    height:1px;
+
+    background:
+
+        linear-gradient(
+
+            to right,
+
+            transparent,
+
+            rgba(186,79,123,.45),
+
+            transparent
+
+        );
+
+}
+
+
+/*═══════════════════════════════════════════════
+                TEXTO
+═══════════════════════════════════════════════*/
+
+#texto{
+
+    width:100%;
+
+    color:#433a37;
+
+    font-size:20px;
+
+    line-height:2;
+
+    margin-top:20px;
+
+}
+
+.parrafoCarta{
+
+    margin:0;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    transition:.6s;
+
+}
+
+.parrafoCarta.visible{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+#texto::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+#texto::-webkit-scrollbar-thumb{
+
+    background:#d88eb2;
+
+    border-radius:20px;
+
+}
+
+
+/*═══════════════════════════════════════════════
+                BOTÓN
+═══════════════════════════════════════════════*/
+
+#continuar{
+
+    align-self:center;
+
+    margin-top:30px;
+
+    padding:16px 38px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    font-family:"Lora",serif;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #e25b95,
+
+            #ca3f78
+
+        );
+
+    color:white;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.6s;
+
+}
+
+#continuar.visible{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+#continuar:hover{
+
+    transform:
+
+        translateY(-3px)
+
+        scale(1.04);
+
+}
+
+/*═══════════════════════════════════════════════
+                PROPUESTA FINAL
+═══════════════════════════════════════════════*/
+
+#propuesta{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    radial-gradient(
+        circle at center,
+        rgba(15,0,30,.95),
+        rgba(0,0,0,1)
+    );
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.8s;
+
+    z-index:90;
+
+}
+
+#propuesta.visible{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.contenidoPropuesta{
+
+    position:relative;
+
+    z-index:2;
+
+    width:min(850px,90%);
+
+    text-align:center;
+
+}
+
+.contenidoPropuesta h2{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:40px;
+
+    font-weight:400;
+
+    color:#ffc7e5;
+
+    margin-bottom:15px;
+
+}
+
+.contenidoPropuesta h1{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:65px;
+
+    font-weight:600;
+
+    color:white;
+
+    margin:25px 0;
+
+    line-height:1.2;
+
+    text-shadow:
+        0 0 20px rgba(255,255,255,.2);
+
+}
+
+.contenidoPropuesta p{
+
+    font-size:22px;
+
+    color:#ece6f5;
+
+    line-height:1.9;
+
+    margin-bottom:40px;
+
+}
+
+
+/*═══════════════════════════════════════════════
+                BOTONES
+═══════════════════════════════════════════════*/
+
+.botones{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+
+}
+
+.botones button{
+
+    min-width:220px;
+
+    padding:16px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-family:"Lora",serif;
+
+    transition:.35s;
+
+}
+
+#btnSi{
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff6aa5,
+        #d43773
+    );
+
+    color:white;
+
+    box-shadow:
+        0 10px 25px rgba(212,55,115,.35);
+
+}
+
+#btnAbrazo{
+
+    background:white;
+
+    color:#d43773;
+
+}
+
+.botones button:hover{
+
+    transform:
+    translateY(-4px)
+    scale(1.05);
+
+}
+
+
+/*═══════════════════════════════════════════════
+                RESPUESTA
+═══════════════════════════════════════════════*/
+
+#respuesta{
+
+    margin-top:35px;
+
+    min-height:70px;
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    color:white;
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            CANVAS DEL CORAZÓN
+═══════════════════════════════════════════════*/
+
+#corazonCanvas{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                ANIMACIONES
+═══════════════════════════════════════════════*/
+
+@keyframes latido{
+
+    0%,100%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+@keyframes nebulosa{
+
+    0%{
+
+        transform:
+        translate(-4%,-2%)
+        rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:
+        translate(4%,3%)
+        rotate(180deg);
+
+    }
+
+    100%{
+
+        transform:
+        translate(-4%,-2%)
+        rotate(360deg);
+
+    }
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                RESPONSIVE
+═══════════════════════════════════════════════*/
+
+@media(max-width:768px){
+
+    #mensajeInicio h1{
+
+        font-size:38px;
+
+    }
+
+    #mensajeInicio p{
+
+        font-size:18px;
+
+    }
+
+    #sobre{
+
+        width:190px;
+
+        height:130px;
+
+    }
+
+    #carta{
+
+        width:95%;
+
+        height:90vh;
+
+        padding:28px;
+
+    }
+
+    .encabezadoCarta h1{
+
+        font-size:36px;
+
+    }
+
+    #texto{
+
+        font-size:17px;
+
+        line-height:1.9;
+
+    }
+
+    .contenidoPropuesta h1{
+
+        font-size:40px;
+
+    }
+
+    .contenidoPropuesta h2{
+
+        font-size:28px;
+
+    }
+
+    .contenidoPropuesta p{
+
+        font-size:18px;
+
+    }
+
+    .botones{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+.parrafoCarta{
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+    transition:.6s;
+
+    margin-bottom:22px;
+
+}
+
+.parrafoCarta.visible{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+}
+
+</style>
+<script>
+    /*═══════════════════════════════════════════════
+        EL UNIVERSO DE AMARENA ❤️
+                Version 3.0
+═══════════════════════════════════════════════*/
+
+
+/*═══════════════════════════════════════════════
+                ELEMENTOS HTML
+═══════════════════════════════════════════════*/
+
+const universo = document.getElementById("universo");
+
+const canvas = document.getElementById("estrellas");
+const ctx = canvas.getContext("2d");
+
+const mensaje = document.getElementById("mensajeInicio");
+
+const estrellaNacimiento =
+document.getElementById("estrellaNacimiento");
+
+const sobre =
+document.getElementById("sobre");
+
+const presentacion =
+document.getElementById("presentacion");
+
+const carta =
+document.getElementById("carta");
+
+const texto =
+document.getElementById("texto");
+
+const continuar =
+document.getElementById("continuar");
+
+const propuesta =
+document.getElementById("propuesta");
+
+const respuesta =
+document.getElementById("respuesta");
+
+const btnSi =
+document.getElementById("btnSi");
+
+const btnAbrazo =
+document.getElementById("btnAbrazo");
+
+
+
+/*═══════════════════════════════════════════════
+                VARIABLES
+═══════════════════════════════════════════════*/
+
+let estrellas=[];
+
+const TOTAL_ESTRELLAS=320;
+
+let animacionActiva=true;
+
+
+
+/*═══════════════════════════════════════════════
+            AJUSTAR CANVAS
+═══════════════════════════════════════════════*/
+
+function ajustarCanvas(){
+
+    canvas.width=window.innerWidth;
+
+    canvas.height=window.innerHeight;
+
+}
+
+window.addEventListener(
+"resize",
+ajustarCanvas
+);
+
+ajustarCanvas();
+
+
+
+/*═══════════════════════════════════════════════
+            CREAR ESTRELLAS
+═══════════════════════════════════════════════*/
+
+function crearEstrellas(){
+
+    estrellas=[];
+
+    for(let i=0;i<TOTAL_ESTRELLAS;i++){
+
+        estrellas.push({
+
+            x:Math.random()*canvas.width,
+
+            y:Math.random()*canvas.height,
+
+            radio:Math.random()*2+0.3,
+
+            velocidad:
+
+            Math.random()*0.25+0.05,
+
+            brillo:
+
+            Math.random()*Math.PI*2
+
+        });
+
+    }
+
+}
+
+crearEstrellas();
+
+
+
+/*═══════════════════════════════════════════════
+            DIBUJAR ESTRELLAS
+═══════════════════════════════════════════════*/
+
+function dibujarEstrellas(){
+
+    ctx.clearRect(
+
+        0,
+        0,
+        canvas.width,
+        canvas.height
+
+    );
+
+    estrellas.forEach(estrella=>{
+
+        estrella.brillo+=0.02;
+
+        const alpha=
+
+        0.4+
+
+        Math.sin(
+
+            estrella.brillo
+
+        )*0.4;
+
+        ctx.beginPath();
+
+        ctx.fillStyle=
+
+        `rgba(255,255,255,${alpha})`;
+
+        ctx.shadowBlur=10;
+
+        ctx.shadowColor="white";
+
+        ctx.arc(
+
+            estrella.x,
+
+            estrella.y,
+
+            estrella.radio,
+
+            0,
+
+            Math.PI*2
+
+        );
+
+        ctx.fill();
+
+        estrella.y+=
+
+        estrella.velocidad;
+
+        if(
+
+            estrella.y>
+
+            canvas.height
+
+        ){
+
+            estrella.y=-5;
+
+            estrella.x=
+
+            Math.random()*
+
+            canvas.width;
+
+        }
+
+    });
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            LOOP PRINCIPAL
+═══════════════════════════════════════════════*/
+
+function animar(){
+
+    if(!animacionActiva) return;
+
+    dibujarEstrellas();
+
+    requestAnimationFrame(animar);
+
+}
+
+animar();
+
+
+
+/*═══════════════════════════════════════════════
+                ESPERAR
+═══════════════════════════════════════════════*/
+
+function esperar(ms){
+
+    return new Promise(resolve=>{
+
+        setTimeout(resolve,ms);
+
+    });
+
+}
+
+/*═══════════════════════════════════════════════
+                ESTRELLA FUGAZ
+═══════════════════════════════════════════════*/
+
+function crearEstrellaFugaz(){
+
+    const estrella=document.createElement("div");
+
+    estrella.className="estrella-fugaz";
+
+    estrella.style.left=
+    Math.random()*window.innerWidth+"px";
+
+    estrella.style.top=
+    Math.random()*250+"px";
+
+    estrella.style.animationDuration=
+    (1.2+Math.random()*0.8)+"s";
+
+    universo.appendChild(estrella);
+
+    setTimeout(()=>{
+
+        estrella.remove();
+
+    },1800);
+
+}
+
+
+/*═══════════════════════════════════════════════
+        REPETIR ESTRELLAS FUGACES
+═══════════════════════════════════════════════*/
+
+setInterval(()=>{
+
+    crearEstrellaFugaz();
+
+},7000);
+
+
+
+/*═══════════════════════════════════════════════
+            MENSAJE INICIAL
+═══════════════════════════════════════════════*/
+
+async function mostrarMensaje(){
+
+    mensaje.style.opacity="1";
+
+    await esperar(2900);
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+        LATIDO ESTRELLA CENTRAL
+═══════════════════════════════════════════════*/
+
+async function activarEstrella(){
+
+    estrellaNacimiento.animate(
+
+    [
+
+        {
+
+            transform:
+            "translate(-50%,-50%) scale(1)"
+
+        },
+
+        {
+
+            transform:
+            "translate(-50%,-50%) scale(1.8)"
+
+        },
+
+        {
+
+            transform:
+            "translate(-50%,-50%) scale(1)"
+
+        }
+
+    ],
+
+    {
+
+        duration:900,
+
+        iterations:Infinity
+
+    });
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            APARECER SOBRE
+═══════════════════════════════════════════════*/
+
+async function mostrarSobre(){
+
+    sobre.classList.add("visible");
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            HISTORIA
+═══════════════════════════════════════════════*/
+
+async function iniciarHistoria(){
+
+    /* Universo */
+
+    await esperar(600);
+
+    /* Mensaje */
+
+    await mostrarMensaje();
+
+    /* Espera corta */
+
+    await esperar(700);
+
+    /* Estrella */
+
+    activarEstrella();
+
+    /* Espera corta */
+
+    await esperar(700);
+
+    /* Sobre */
+
+    mostrarSobre();
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                INICIO
+═══════════════════════════════════════════════*/
+
+window.addEventListener(
+
+    "load",
+
+    ()=>{
+
+        iniciarHistoria();
+
+    }
+
+);
+
+/*═══════════════════════════════════════════════
+            ABRIR EL SOBRE
+═══════════════════════════════════════════════*/
+
+sobre.addEventListener("click",abrirSobre);
+
+async function abrirSobre(){
+
+    sobre.style.pointerEvents="none";
+
+    sobre.classList.add("abierto");
+
+    /* Espera mientras la tapa se abre */
+
+    await esperar(800);
+
+    /* El sobre desaparece */
+
+    sobre.style.opacity="0";
+
+    await esperar(500);
+
+    mostrarPresentacion();
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            PRESENTACIÓN
+═══════════════════════════════════════════════*/
+
+async function mostrarPresentacion(){
+
+    presentacion.classList.add("visible");
+
+    /* Permanecer visible */
+
+    await esperar(15000);
+
+    presentacion.classList.remove("visible");
+
+    await esperar(700);
+
+    mostrarCarta();
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+                MOSTRAR CARTA
+═══════════════════════════════════════════════*/
+
+function mostrarCarta(){
+
+    carta.classList.add("visible");
+
+    escribirCarta();
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            TEXTO DE LA CARTA
+═══════════════════════════════════════════════*/
+
+const textoCarta = `
+
+🎂
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Para Elizabeth 💜
+
+Con mucho cariño,
+en un día tan especial.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+🌷 ¡Feliz cumpleaños!
+
+Hoy es uno de esos días que merecen celebrarse con una sonrisa, porque el mundo recibió a alguien que, aunque aún no conozco demasiado, ya transmite una dulzura muy bonita.
+
+
+✨ Quizá no hemos compartido tantos momentos...
+
+Ni tenemos una larga historia que contar.
+
+Pero eso no impide que hoy quiera desearte lo mejor.
+
+Porque las personas especiales también merecen recibir palabras bonitas.
+
+
+🧸 Espero que este nuevo año de tu vida llegue lleno de pequeños momentos felices.
+
+De risas inesperadas.
+
+De abrazos sinceros.
+
+De sueños que poco a poco se hagan realidad.
+
+Y de personas que sepan valorar el gran corazón que tienes.
+
+
+🌸 Nunca dejes de ser esa chica tierna que hace sentir tranquilidad con su forma de ser.
+
+Hay personas cuya luz no necesita hacer ruido para notarse.
+
+Simplemente iluminan con su manera de existir.
+
+
+🎁 Ojalá hoy recibas muchos motivos para sonreír.
+
+Que cada regalo, cada mensaje y cada abrazo te recuerden lo importante que eres para quienes te quieren.
+
+
+🌙 Y si en algún momento este año las cosas se ponen difíciles...
+
+Recuerda que después de cada noche siempre vuelve a salir el sol.
+
+Sigue creyendo en ti.
+
+Porque aún quedan muchísimas cosas bonitas esperándote.
+
+
+💖 Gracias por regalarle al mundo un año más de tu sonrisa.
+
+Espero que este nuevo capítulo esté lleno de aventuras, tranquilidad, salud y muchísima felicidad.
+
+
+🌟 Que nunca te falten motivos para soñar.
+
+Ni personas que cuiden de ti.
+
+Ni momentos que hagan latir fuerte tu corazón de alegría.
+
+
+🎈 Disfruta muchísimo este día.
+
+Ríe todo lo que puedas.
+
+Come mucho pastel.
+
+Pide un deseo con todas tus fuerzas...
+
+Y ojalá la vida se encargue de hacerlo realidad.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Con mucho cariño,
+
+🎂 ¡Feliz cumpleaños, Elizabeth! 💜
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+`;
+/*═══════════════════════════════════════════════
+            ESCRIBIR LA CARTA
+═══════════════════════════════════════════════*/
+
+async function escribirCarta(){
+
+    texto.innerHTML="";
+
+    const parrafos = textoCarta
+        .trim()
+        .split("\n\n");
+
+    for(const parrafo of parrafos){
+
+        if(parrafo.trim()==="") continue;
+
+        const p=document.createElement("p");
+
+        p.className="parrafoCarta";
+
+        p.textContent=parrafo;
+
+        texto.appendChild(p);
+
+        await esperar(450);
+
+        p.classList.add("visible");
+
+        texto.scrollTop=texto.scrollHeight;
+
+        await esperar(250);
+
+    }
+
+    continuar.classList.add("visible");
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            BOTÓN CONTINUAR
+═══════════════════════════════════════════════*/
+
+continuar.addEventListener(
+
+    "click",
+
+    cerrarCarta
+
+);
+
+
+
+/*═══════════════════════════════════════════════
+            CERRAR CARTA
+═══════════════════════════════════════════════*/
+
+async function cerrarCarta(){
+
+    continuar.disabled=true;
+
+    carta.classList.remove("visible");
+
+    await esperar(700);
+
+    mostrarPropuesta();
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            MOSTRAR PROPUESTA
+═══════════════════════════════════════════════*/
+
+function mostrarPropuesta(){
+
+    propuesta.classList.add("visible");
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            BOTÓN "SÍ"
+═══════════════════════════════════════════════*/
+
+btnSi.addEventListener(
+
+    "click",
+
+    aceptar
+
+);
+
+function aceptar(){
+
+    respuesta.innerHTML=`
+
+❤️
+
+El siguiente regalo sera mejor
+
+`;
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+        BOTÓN "ABRAZO"
+═══════════════════════════════════════════════*/
+
+btnAbrazo.addEventListener(
+
+    "click",
+
+    abrazo
+
+);
+
+function abrazo(){
+
+    respuesta.innerHTML=`
+
+🤍
+no me importa igual me colo por la torta...
+❤️
+
+`;
+
+}/*═══════════════════════════════════════════════
+            CONSTELACIONES
+═══════════════════════════════════════════════*/
+
+const constelacionD=[
+
+    {x:.23,y:.32},
+    {x:.23,y:.60},
+    {x:.32,y:.55},
+    {x:.32,y:.37},
+    {x:.23,y:.32}
+
+];
+
+const constelacionA=[
+
+    {x:.68,y:.60},
+    {x:.73,y:.32},
+    {x:.78,y:.60},
+    {x:.71,y:.47},
+    {x:.75,y:.47}
+
+];
+
+
+
+function dibujarConstelacion(puntos){
+
+    ctx.strokeStyle="rgba(255,255,255,.7)";
+
+    ctx.lineWidth=2;
+
+    ctx.beginPath();
+
+    puntos.forEach((p,i)=>{
+
+        const x=p.x*canvas.width;
+
+        const y=p.y*canvas.height;
+
+        if(i===0){
+
+            ctx.moveTo(x,y);
+
+        }else{
+
+            ctx.lineTo(x,y);
+
+        }
+
+        ctx.fillStyle="#ffffff";
+
+        ctx.beginPath();
+
+        ctx.arc(x,y,3,0,Math.PI*2);
+
+        ctx.fill();
+
+        ctx.beginPath();
+
+    });
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+        ESTRELLA VIAJERA
+═══════════════════════════════════════════════*/
+
+let estrellaViajera={
+
+    x:0,
+    y:0,
+    progreso:0
+
+};
+
+
+
+function animarConstelaciones(){
+
+    dibujarConstelacion(constelacionD);
+
+    dibujarConstelacion(constelacionA);
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            CORAZÓN DE ESTRELLAS
+═══════════════════════════════════════════════*/
+
+function crearCorazon(){
+
+    estrellas=[];
+
+    for(let i=0;i<420;i++){
+
+        const t=Math.random()*Math.PI*2;
+
+        const x=16*Math.pow(Math.sin(t),3);
+
+        const y=
+
+        13*Math.cos(t)
+
+        -5*Math.cos(2*t)
+
+        -2*Math.cos(3*t)
+
+        -Math.cos(4*t);
+
+        estrellas.push({
+
+            x:
+
+            canvas.width/2+
+
+            x*18+
+
+            (Math.random()-0.5)*12,
+
+            y:
+
+            canvas.height/2-
+
+            y*18+
+
+            (Math.random()-0.5)*12,
+
+            radio:1.8,
+
+            brillo:Math.random()*Math.PI*2
+
+        });
+
+    }
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+        DIBUJAR CORAZÓN
+═══════════════════════════════════════════════*/
+
+function dibujarCorazon(){
+
+    ctx.clearRect(
+
+        0,
+
+        0,
+
+        canvas.width,
+
+        canvas.height
+
+    );
+
+    estrellas.forEach(e=>{
+
+        e.brillo+=.04;
+
+        const alpha=.5+
+
+        Math.sin(e.brillo)*.5;
+
+        ctx.beginPath();
+
+        ctx.fillStyle=
+
+        `rgba(255,150,220,${alpha})`;
+
+        ctx.shadowBlur=12;
+
+        ctx.shadowColor="#ff6fb3";
+
+        ctx.arc(
+
+            e.x,
+
+            e.y,
+
+            e.radio,
+
+            0,
+
+            Math.PI*2
+
+        );
+
+        ctx.fill();
+
+    });
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            LLUVIA DE CORAZONES
+═══════════════════════════════════════════════*/
+
+function lluviaCorazones(){
+
+    for(let i=0;i<120;i++){
+
+        setTimeout(()=>{
+
+            const corazon=
+
+            document.createElement("div");
+
+            corazon.innerHTML="❤️";
+
+            corazon.className="corazon";
+
+            corazon.style.left=
+
+            Math.random()*100+"vw";
+
+            corazon.style.fontSize=
+
+            (20+Math.random()*30)+"px";
+
+            corazon.style.animationDuration=
+
+            (4+Math.random()*3)+"s";
+
+            document.body.appendChild(corazon);
+
+            setTimeout(()=>{
+
+                corazon.remove();
+
+            },7000);
+
+        },i*80);
+
+    }
+
+}
+
+
+
+/*═══════════════════════════════════════════════
+            RESPUESTA FINAL
+═══════════════════════════════════════════════*/
+
+function aceptar(){
+
+    lluviaCorazones();
+
+    crearCorazon();
+
+    animacionActiva=false;
+
+    respuesta.innerHTML=`
+
+❤️
+Prometo sacarte una sonrisa
+`;
+
+}
+
+
+
+function abrazo(){
+
+    respuesta.innerHTML=`
+
+🤍
+Te deseo lo mejor
+❤️
+
+`;
+
+}
+</script>
